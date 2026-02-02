@@ -1,0 +1,117 @@
+<!-- Viewing Appointment Page -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Appointments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+<html>
+<head>
+ <style>
+    html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE9fFgtAMMCfYFTr9d5T5WRYxXvNEo1IO69A&s");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+</style>
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR  -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <span class="navbar-brand">
+           DocPortal-  Doctor Appointment System
+        </span>
+        
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+        <a href="{% url 'doctor_logout' %}" class="btn btn-light btn-sm">
+            Logout
+        </a>
+    </div>
+</nav>
+</head>
+
+<div class="container mt-5">
+    <h3>My Appointments</h3>
+     {% for appt in appointments %}
+    {% if appt.status == 'Cancelled' %}
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <p class="mb-0">
+                    Your appointment with
+                    <strong>Dr. {{ appt.doctor.user.first_name }}</strong>
+                    on <strong>{{ appt.date }}</strong>
+                    has been cancelled.
+                </p>
+            </div>
+        </div>
+    {% endif %}
+{% endfor %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <table class="table table-bordered table-hover mt-3">
+        <tr class="table-dark">
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for appt in appointments %}
+        <tr>
+            <td>Dr. {{ appt.doctor.user.first_name }}</td>
+            <td>{{ appt.specialization }}</td>
+            <td>{{ appt.date }}</td>
+            <td>{{ appt.time }}</td>
+            <td>
+                {% if appt.status == 'Approved' %}
+                    <span class="badge bg-success">Approved</span>
+                {% elif appt.status == 'Pending' %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% else %}
+                    <span class="badge bg-danger">{{ appt.status }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if appt.status != 'Cancelled' %}
+                    <a href="{% url 'reschedule_appointment' appt.id %}" class="btn btn-sm btn-info">Reschedule</a>
+                    <a href="{% url 'cancel_appointment' appt.id %}" class="btn btn-sm btn-danger">Cancel</a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">No appointments found</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{% url 'patient_dashboard' %}" class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

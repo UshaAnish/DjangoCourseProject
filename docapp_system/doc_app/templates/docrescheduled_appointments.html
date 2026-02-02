@@ -1,0 +1,102 @@
+<!-- Doctor Rescheduling  and cancelling appointments-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Appointment Requests</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+     <style>
+    html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8x9ZLQeD2epp4w3dGVljTpev46RPnCKgjXQ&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");
+    background-size: cover;        
+    background-position: center;   
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Optional dark overlay for readability */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: -1;
+}
+
+/* Content box stays readable */
+.content-box {
+    max-width: 900px;
+    margin: 80px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR  -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <span class="navbar-brand">
+             DocPortal-Doctor Appointment System
+        </span>
+        
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+        <a href="{% url 'doctor_logout' %}" class="btn btn-light btn-sm">
+            Logout
+        </a>
+    </div>
+</nav>
+<div class="container mt-5">
+    <h4 class="text-primary mb-4"> Rescheduled Appointments</h4>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    <table class="table table-bordered table-hover">
+        <thead class="table-warning">
+            <tr>
+                <th>Patient</th>
+                <th>Email</th>
+                <th>New Date</th>
+                <th>New Time</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for a in appointments %}
+            <tr>
+                <td>{{ a.patient.user.first_name }}</td>
+                <td>{{ a.email }}</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.time }}</td>
+                <td>
+                    <a href="{% url 'approve_reschedule' a.id %}"class="btn btn-success btn-sm">Approve</a>
+                    <a href="{% url 'reject_reschedule' a.id %}"class="btn btn-danger btn-sm">Reject</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted">
+                    No rescheduled appointments
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
